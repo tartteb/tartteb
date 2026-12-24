@@ -116,9 +116,9 @@ textarea{resize:vertical;line-height:1.8}
       <textarea id="dump" rows="4" placeholder="اكتب كل اللي في راسك، كل فكرة في سطر"></textarea>
       <div class="row" style="margin-top:10px;flex-wrap:wrap">
         <button class="btn" id="sortBtn">رتّبها ←</button>
-        <span class="mut">المواعيد للتقويم، و"كل يوم" عادة، و"قهوة 18" مصروف، و"هدف:" لأهدافك، والباقي مهام</span>
+        <span class="mut">المواعيد للتقويم، و"كل يوم" عادة، و"قهوة 18" مصروف، و"هدف:" لأهدافك، و"نبهني" أو "صحيني" تنبيه، والباقي مهام</span>
       </div>
-      <div class="chips" id="chips"></div>
+      <div class="alq" id="alq"></div><div class="chips" id="chips"></div>
     </div>
   </div>
 </div>
@@ -372,12 +372,17 @@ input[type=range]{width:100%;accent-color:var(--acc);height:28px}
 .dlg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;z-index:8;padding:16px}
 .dlg.on{display:grid}
 .dlg .c{width:min(420px,100%)}
+.alq{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.alq:empty{display:none}
+.alq button{border:1px solid var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;min-height:38px}
+.alr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.alr button{border:1px solid var(--line);background:var(--card2);border-radius:14px;min-height:46px;color:var(--ink);font-weight:800;font-size:14px}
+.steps{margin:0;padding-inline-start:20px;display:grid;gap:6px;font-size:14px;line-height:1.7}
 </style>
 <div class="dlg" id="dlg"><div class="c">
   <div class="h"><b id="dT">موعد</b></div>
   <div style="display:grid;gap:10px">
     <input type="text" id="dE" placeholder="وش الموعد؟">
     <div class="row"><input type="text" id="dTime" placeholder="الوقت مثل 4:30م"><select id="dDay"></select></div>
+    <div class="alr"><button id="aCal">📅 للتقويم</button><button id="aRem">🔔 تذكير</button><button id="aAlm">⏰ منبه</button></div>
     <div class="row"><button class="btn" id="dSave" style="flex:1">حفظ</button><button class="ghost" id="dDel" style="font-size:15px;padding:0 14px">حذف</button><button class="ghost" id="dX" style="font-size:15px;padding:0 14px">إلغاء</button></div>
   </div>
 </div></div>
@@ -387,13 +392,19 @@ input[type=range]{width:100%;accent-color:var(--acc);height:28px}
   <div class="row"><button class="btn" id="rY" style="flex:1">امسح وابدأ</button><button class="ghost" id="rN" style="font-size:15px;padding:0 16px">لا</button></div>
 </div></div>
 
+<div class="dlg" id="scd"><div class="c">
+  <div class="h"><b>ربط التنبيهات بالآيفون</b></div>
+  <p class="mut" style="margin:0 0 10px">مرة وحدة بس، وبعدها كل منبه أو تذكير أو موعد ينزل في جوالك بضغطة.</p>
+  <ol class="steps"><li>اضغط "ثبّت الاختصار" تحت.</li><li>في تطبيق الاختصارات اضغط "إضافة اختصار".</li><li>ارجع هنا واضغط "ثبّته خلاص".</li></ol>
+  <div class="row" style="margin-top:14px;flex-wrap:wrap"><a class="btn" id="scGet" style="flex:1;text-align:center;text-decoration:none" target="_blank" rel="noopener">ثبّت الاختصار</a><button class="ghost" id="scOk" style="font-size:15px;padding:0 14px">ثبّته خلاص</button><button class="ghost" id="scX" style="font-size:15px;padding:0 14px">إلغاء</button></div>
+</div></div>
 <div class="dlg" id="bkd"><div class="c">
   <div class="h"><b id="bkT">نسخة احتياطية</b></div>
   <p class="mut" id="bkP"></p>
   <textarea id="bkX" rows="5" class="n" style="font-size:13px;direction:ltr"></textarea>
   <div class="row" style="margin-top:10px"><button class="btn" id="bkGo" style="flex:1">نسخ</button><button class="ghost" id="bkC" style="font-size:15px;padding:0 16px">إغلاق</button></div>
 </div></div>
-<div class="sample" id="sampleBar"><span id="sampleTxt">البيانات الحالية تجريبية عشان تشوف الفكرة.</span><button id="bk1">نسخة احتياطية</button><button id="bk2">استرجاع</button><button id="reset">ابدأ من جديد</button></div>
+<div class="sample" id="sampleBar"><span id="sampleTxt">البيانات الحالية تجريبية عشان تشوف الفكرة.</span><button id="scBtn">التنبيهات</button><button id="bk1">نسخة احتياطية</button><button id="bk2">استرجاع</button><button id="reset">ابدأ من جديد</button></div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -459,6 +470,8 @@ const catOf=t=>{for(const k in CATS)if(CATS[k].test(t))return k;return null};
 const DAYRX=[['بعد بكرة',2],['بعد بكره',2],['بكرة',1],['بكره',1],['اليوم',0],['الليلة',0]];
 const WD={'الأحد':0,'الاحد':0,'الاثنين':1,'الإثنين':1,'الثلاثاء':2,'الثلوث':2,'الأربعاء':3,'الاربعاء':3,'الأربعا':3,'الخميس':4,'الجمعة':5,'الجمعه':5,'السبت':6};
 function parseLine(raw){let s=norm(raw.trim());if(!s)return null;
+  let al=null;const ALM=/(صحّيني|صحيني|صحني|منبّه|منبه)/,REM=/(نبّهني|نبهني|ذكّرني|ذكرني|فكّرني|فكرني)/;
+  if(ALM.test(s)){al='alarm';s=s.replace(ALM,'').trim()}else if(REM.test(s)){al='rem';s=s.replace(REM,'').trim()}
   const gm=s.match(/^(هدف|هدفي)\s*[:：-]?\s*(.+)$/);if(gm)return{k:'goal',t:gm[2].trim()};
   const em=s.match(/^(.+?)\s+(\d+(?:\.\d+)?)\s*(ريال|ر\.س|﷼|ر)?\s*$/);
   if(em&&!/صفح|دقيق|كوب|ساعة|ساعات|مرات|مرة|كيلو|كتاب|يوم/.test(em[1])){const cat=catOf(em[1]);if(em[3]||cat)return{k:'spend',a:+em[2],c:cat||'ثاني',t:em[1].trim()}}
@@ -469,19 +482,24 @@ function parseLine(raw){let s=norm(raw.trim());if(!s)return null;
   if(!date)for(const w in WD){const rx=new RegExp('(يوم\\s*)?'+w);if(rx.test(s)){let o=(WD[w]-NOW.getDay()+7)%7;date=addD(NOW,o);s=s.replace(rx,'');break}}
   const tm=s.match(/(?:الساعة|الساعه|ساعة)?\s*(\d{1,2})(?::(\d{2}))?\s*(ص|م|الصبح|صباحاً|صباحا|مساءً|مساء|العصر|الظهر|بالليل)(?![\u0621-\u064A])/)||s.match(/(?:الساعة|الساعه)\s*(\d{1,2})(?::(\d{2}))?/);
   if(tm){const am=/ص|الصبح|صباح/.test(tm[3]||'');time=tm[1]+':'+(tm[2]||'00')+(tm[3]?(am?'ص':'م'):'');s=s.replace(tm[0],'')}
+  if(!tm&&al){const t2=s.match(/(?:^|\s)(\d{1,2})(?::(\d{2}))?(?:\s|$)/);if(t2){const h=+t2[1];time=t2[1]+':'+(t2[2]||'00')+(al==='alarm'&&h>=3&&h<=11?'ص':'');s=s.replace(t2[0],' ')}}
+  if(tm&&al==='alarm'&&!tm[3]&&+tm[1]>=3&&+tm[1]<=11)time+='ص';
   s=s.replace(/\s+/g,' ').replace(/^(في|ب)\s/,'').trim();
-  if(date||time)return{k:'event',t:s||raw,date:key(date||NOW),time:time||''};
+  s=s.replace(/^(على|ب|في)\s+/,'').trim();
+  if(al&&time&&!date){const nm=NOW.getHours()*60+NOW.getMinutes();date=tmin(time)<=nm?addD(NOW,1):NOW}
+  if(al&&!time&&!date){date=NOW}
+  if(date||time)return{k:'event',t:s||(al==='alarm'?'صحيان':raw),date:key(date||NOW),time:time||'',al};
   return{k:'task',t:s}}
 $('sortBtn').onclick=()=>{const lines=$('dump').value.split('\n').map(parseLine).filter(Boolean);if(!lines.length){toast('اكتب شي أول');return}
   const n={event:0,habit:0,task:0,spend:0,goal:0,food:0};const d=D();
-  lines.forEach(x=>{n[x.k]++;if(x.k==='event')S.events.push({id:uid(),date:x.date,time:x.time,t:x.t});
+  const q=[];lines.forEach(x=>{n[x.k]++;if(x.k==='event'){const o={id:uid(),date:x.date,time:x.time,t:x.t};S.events.push(o);if(x.al)q.push([x.al,o])}
     else if(x.k==='habit')S.habits.push({id:uid(),t:x.t});
     else if(x.k==='spend')d.spend.push({a:x.a,c:x.c,t:x.t});
     else if(x.k==='food')d.food.push({t:x.t,k:x.kc,p:0,c:0,f:0});
     else if(x.k==='goal')S.goals.push({id:uid(),t:x.t,p:0});
     else if(d.top.length<3)d.top.push({t:x.t,d:false});else S.inbox.push({t:x.t,d:false})});
   $('dump').value='';S.dump='';save();render();
-  toast('رتّبتها: '+[n.task&&n.task+' مهام',n.event&&n.event+' مواعيد',n.habit&&n.habit+' عادات',n.spend&&n.spend+' مصاريف',n.goal&&n.goal+' أهداف',n.food&&n.food+' وجبات'].filter(Boolean).join('، '))};
+  showQ(q);toast('رتّبتها: '+[n.task&&n.task+' مهام',n.event&&n.event+' مواعيد',n.habit&&n.habit+' عادات',n.spend&&n.spend+' مصاريف',n.goal&&n.goal+' أهداف',n.food&&n.food+' وجبات'].filter(Boolean).join('، '))};
 $('dump').oninput=e=>{S.dump=e.target.value;save()};
 const EX=['دكتور الأسنان الثلاثاء 4م','نادي كل يوم','قهوة 18','غدا 650 سعرة','هدف: صندوق طوارئ 15,000'];
 $('chips').innerHTML=EX.map(x=>`<button>${esc(x)}</button>`).join('');
@@ -543,6 +561,35 @@ $('dSave').onclick=()=>{const t=$('dE').value.trim();if(!t)return;const o={id:ed
   if(edit.id)Object.assign(S.events.find(x=>x.id===edit.id),o);else S.events.push(o);$('dlg').classList.remove('on');save();render()};
 $('dDel').onclick=()=>{S.events=S.events.filter(x=>x.id!==edit.id);$('dlg').classList.remove('on');save();render()};
 $('dX').onclick=()=>$('dlg').classList.remove('on');
+/* alerts */
+const SC_NAME='ترتيب',SC_LINK='';
+const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function evDate(e){const [y,m,d]=e.date.split('-').map(Number);const x=new Date(y,m-1,d,9,0,0);const mm=tmin(e.time);if(mm<9999)x.setHours(Math.floor(mm/60),mm%60,0,0);return x}
+const p2=n=>String(n).padStart(2,'0');
+const stamp=x=>x.getFullYear()+p2(x.getMonth()+1)+p2(x.getDate())+'T'+p2(x.getHours())+p2(x.getMinutes())+'00';
+const iso=x=>x.getFullYear()+'-'+p2(x.getMonth()+1)+'-'+p2(x.getDate())+'T'+p2(x.getHours())+':'+p2(x.getMinutes())+':00';
+function ics(e,kind){const st=evDate(e),en=new Date(st.getTime()+(kind==='cal'?60:15)*60000),esc2=t=>t.replace(/[,;\\]/g,m=>'\\'+m);
+  const pre=kind==='cal'?'-PT30M':'PT0M';
+  return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Tartteb//2027//AR','BEGIN:VEVENT','UID:'+e.id+'-'+kind+'@tartteb','DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(st),'DTEND:'+stamp(en),'SUMMARY:'+esc2((kind==='alarm'?'⏰ ':'')+e.t),
+   'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+esc2(e.t),'TRIGGER:'+pre,'END:VALARM',kind==='cal'?'BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:'+esc2(e.t)+'\r\nTRIGGER:PT0M\r\nEND:VALARM':'','END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n')}
+function dlIcs(e,kind){const b=new Blob([ics(e,kind)],{type:'text/calendar'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=(e.t||'موعد').slice(0,30)+'.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+const LBL={alarm:'المنبه',rem:'التذكير',cal:'الموعد'};
+function fire(kind,e){if(!e||!e.t){toast('اكتب الموعد أول');return}
+  if(IOS){if(!S.sc){pendingA=[kind,e];openSc();return}
+    const x=evDate(e);const data=JSON.stringify({t:kind,title:e.t,date:iso(x),time:p2(x.getHours())+':'+p2(x.getMinutes())});
+    location.href='shortcuts://run-shortcut?name='+encodeURIComponent(SC_NAME)+'&input=text&text='+encodeURIComponent(data);toast('ينزل '+LBL[kind]+' في جوالك');return}
+  dlIcs(e,kind);toast(kind==='alarm'?'نزّلت لك تنبيه في التقويم وقت '+(e.time||'الموعد'):kind==='rem'?'نزّلت لك تذكير في التقويم':'افتح الملف وينضاف لتقويمك')}
+let pendingA=null;
+function openSc(){$('scGet').href=SC_LINK||'#';$('scGet').style.opacity=SC_LINK?1:.5;$('scd').classList.add('on')}
+$('scGet').onclick=e=>{if(!SC_LINK){e.preventDefault();toast('رابط الاختصار بيوصلك مع التحديث الجاي')}};
+$('scOk').onclick=()=>{S.sc=true;save();$('scd').classList.remove('on');toast('تم الربط ✓');if(pendingA){const [k,e]=pendingA;pendingA=null;fire(k,e)}};
+$('scX').onclick=()=>{pendingA=null;$('scd').classList.remove('on')};
+$('scBtn').onclick=()=>{if(IOS)openSc();else toast('على الكمبيوتر والأندرويد التنبيه ينزل في تقويمك مباشرة')};
+const ICO={alarm:'⏰',rem:'🔔',cal:'📅'};
+function showQ(q){$('alq').innerHTML=q.map(([k,e],i)=>`<button data-i="${i}">${ICO[k]} ${esc(LBL[k])}: ${esc(e.t)}${e.time?' '+esc(e.time):''} ←</button>`).join('');
+  $('alq').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const [k,e]=q[+b.dataset.i];b.remove();fire(k,e)}}
+function dlgEv(){const t=$('dE').value.trim();return t?{id:edit.id||uid(),t,time:norm($('dTime').value.trim()),date:$('dDay').value}:null}
+$('aCal').onclick=()=>fire('cal',dlgEv());$('aRem').onclick=()=>fire('rem',dlgEv());$('aAlm').onclick=()=>fire('alarm',dlgEv());
 let bkMode='out';
 $('bk1').onclick=()=>{bkMode='out';$('bkT').textContent='نسخة احتياطية';$('bkP').textContent='هذا النص فيه كل بياناتك. انسخه واحفظه في الملاحظات أو أرسله لنفسك.';$('bkX').value=JSON.stringify(S);$('bkGo').textContent='نسخ';$('bkd').classList.add('on')};
 $('bk2').onclick=()=>{bkMode='in';$('bkT').textContent='استرجاع بياناتك';$('bkP').textContent='الصق نص النسخة الاحتياطية هنا. بيحل محل البيانات الحالية في هالجهاز.';$('bkX').value='';$('bkGo').textContent='استرجاع';$('bkd').classList.add('on');$('bkX').focus()};
@@ -553,7 +600,7 @@ try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serv
 $('reset').onclick=()=>$('rst').classList.add('on');$('rN').onclick=()=>$('rst').classList.remove('on');
 $('rY').onclick=()=>{S={v:1,sample:false,mode:S.mode,days:{},inbox:[],events:[],budget:6000,habits:[],goals:[],wheel:{'الصحة':5,'الفلوس':5,'العائلة':5,'العمل':5,'التطوّر':5,'العلاقات':5,'المتعة':5,'الروح':5},book:'كتابك الحالي'};
   S.mac={k:2200,p:150,c:220,f:70};$('rst').classList.remove('on');save();render();toast('بداية جديدة. يلا نرتّب 2027')};
-addEventListener('keydown',e=>{if(e.key==='Escape'){['dlg','rst','bkd'].forEach(i=>$(i).classList.remove('on'))}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){['dlg','rst','bkd','scd'].forEach(i=>$(i).classList.remove('on'))}});
 
 const tmin=t=>{const m=(t||'').match(/(\d{1,2})(?::(\d{2}))?\s*(ص|م)?/);if(!m)return 9999;let h=+m[1]%12;if(m[3]==='م')h+=12;if(!m[3]&&h<7)h+=12;return h*60+(+m[2]||0)};
 
