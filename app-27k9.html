@@ -92,6 +92,7 @@ textarea{resize:vertical;line-height:1.8}
 </style>
 
 <section class="view on" id="v-day">
+<div class="dnav" id="dnav"><button id="dPrev" aria-label="اليوم اللي قبل">→</button><b id="dLbl"></b><button id="dNext" aria-label="اللي بعده">←</button><button class="now" id="dNow">رجوع لليوم</button></div>
 <div class="grid">
 
 <style>
@@ -101,6 +102,10 @@ textarea{resize:vertical;line-height:1.8}
 .ring .t{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
 .ring .t b{font-family:Montserrat;font-weight:800;font-size:40px;line-height:1}
 .ring .t small{display:block;color:var(--mut);font-size:13px;font-weight:700}
+.mic{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--acc);background:transparent;color:var(--acc);display:grid;place-items:center;flex:none;position:relative}
+.mic svg{width:22px;height:22px}.mic.on{background:var(--acc);color:#fff;animation:mp 1.2s infinite}
+@keyframes mp{0%{box-shadow:0 0 0 0 rgba(244,72,56,.55)}100%{box-shadow:0 0 0 16px rgba(244,72,56,0)}}
+.dump.lis textarea{border-color:var(--acc)}
 .dump .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .chips button{border:1px dashed var(--line);background:none;border-radius:999px;padding:4px 12px;color:var(--mut);font-size:13px;min-height:32px}
 @media(max-width:620px){.hero{grid-template-columns:minmax(0,1fr)}.ring{margin:auto}}
@@ -113,9 +118,9 @@ textarea{resize:vertical;line-height:1.8}
     </div>
     <div class="dump">
       <div class="h"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg></i><b>فضفض… وأنا أرتّب</b><small>فكرة بكل سطر</small></div>
-      <textarea id="dump" rows="4" placeholder="اكتب كل اللي في راسك، كل فكرة في سطر"></textarea>
+      <textarea id="dump" rows="4" placeholder="اكتب أو اضغط المايك 🎙️ وتكلّم… كل فكرة في سطر"></textarea>
       <div class="row" style="margin-top:10px;flex-wrap:wrap">
-        <button class="btn" id="sortBtn">رتّبها ←</button>
+        <button class="mic" id="micBtn" aria-label="تكلّم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="btn" id="sortBtn">رتّبها ←</button>
         <span class="mut">المواعيد للتقويم، و"كل يوم" عادة، و"قهوة 18" مصروف، و"هدف:" لأهدافك، و"نبهني" أو "صحيني" تنبيه، والباقي مهام</span>
       </div>
       <div class="alq" id="alq"></div><div class="chips" id="chips"></div>
@@ -151,7 +156,7 @@ textarea{resize:vertical;line-height:1.8}
 </div>
 
 <div class="c">
-  <div class="h"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></i><b>النوم</b><small id="sAvg"></small></div>
+  <div class="h"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></i><b>النوم</b><small id="sAvg"></small><button class="tgb" data-tg="sleep">الهدف <span class="n" id="tgS">7</span> ساعات ✎</button></div>
   <div class="row"><div class="big" style="flex:1"><span id="sN">0</span><sub>ساعة</sub></div><button class="ghost" data-a="s-">−</button><button class="ghost" data-a="s+">+</button></div>
   <div class="bars" id="sBars"></div>
 </div>
@@ -162,7 +167,7 @@ textarea{resize:vertical;line-height:1.8}
 .mring b{position:absolute;inset:0;display:grid;place-items:center;font-family:Montserrat;font-weight:800;font-size:26px}
 </style>
 <div class="c">
-  <div class="h"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="13" cy="4" r="2"/><path d="M7 21l3-6 3 2v4M10 15l1-5 4 3 3 1M6 11l3-2"/></svg></i><b>الحركة</b><small>الهدف <span class="n">30</span> دقيقة</small></div>
+  <div class="h"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="13" cy="4" r="2"/><path d="M7 21l3-6 3 2v4M10 15l1-5 4 3 3 1M6 11l3-2"/></svg></i><b>الحركة</b><button class="tgb" data-tg="move">الهدف <span class="n" id="tgM">30</span> دقيقة ✎</button></div>
   <div class="row" style="gap:16px">
     <div class="mring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="10"/><circle id="mC" cx="50" cy="50" r="42" fill="none" stroke="var(--acc)" stroke-width="10" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264" style="transition:stroke-dashoffset .5s;filter:drop-shadow(0 0 5px rgba(244,72,56,.6))"/></svg><b id="mN">0</b></div>
     <div style="flex:1;display:grid;gap:8px"><button class="btn" data-a="m+">+ 5 دقايق</button><button class="ghost" style="font-size:15px" data-a="m-">تراجع</button></div>
@@ -170,8 +175,8 @@ textarea{resize:vertical;line-height:1.8}
 </div>
 
 <div class="c">
-  <div class="h"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg></i><b>القراءة</b><small id="bk"></small></div>
-  <div class="big"><span id="rN">0</span><sub>/20 صفحة</sub></div>
+  <div class="h"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg></i><b>القراءة</b><small id="bk"></small><button class="tgb" data-tg="read">الهدف <span class="n" id="tgR">20</span> صفحة ✎</button></div>
+  <div class="big"><span id="rN">0</span><sub>/<span id="rG">20</span> صفحة</sub></div>
   <div class="dots" id="rDots" style="margin:10px 0"></div>
   <div class="row"><button class="ghost" data-a="r-">−</button><button class="ghost" data-a="r+">+</button><button class="btn" style="flex:1" data-a="r5">+ 5 صفحات</button></div>
 </div>
@@ -209,7 +214,7 @@ textarea{resize:vertical;line-height:1.8}
   </div>
   <div class="mbar"><i id="spBar"></i></div>
   <div class="mut" id="spNote"></div>
-  <form class="row" id="spForm" style="margin-top:10px"><input type="number" step="any" id="spA" placeholder="المبلغ" inputmode="decimal" style="flex:1"><select id="spC" style="flex:1"><option>أكل</option><option>قهوة</option><option>مشاوير</option><option>تسوق</option><option>فواتير</option><option>ثاني</option></select><button class="btn" type="submit">سجّل</button></form>
+  <form class="row" id="spForm" style="margin-top:10px"><input type="number" step="any" id="spA" placeholder="المبلغ" inputmode="decimal" style="flex:1"><select id="spC" style="flex:1"></select><button class="btn" type="submit">سجّل</button></form>
   <div id="spList" style="margin-top:8px"></div>
   <div class="mut" style="margin-top:14px">وين راحت فلوسك هالشهر</div>
   <div id="cats" style="margin-top:6px"></div>
@@ -226,17 +231,19 @@ textarea{resize:vertical;line-height:1.8}
 .fin input{padding:8px 8px;font-size:15px}
 .preset{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .preset button{border:1px dashed var(--line);background:none;border-radius:999px;padding:4px 12px;color:var(--mut);font-size:13px;min-height:32px}
-details.set summary{cursor:pointer;color:var(--mut);font-size:13px;font-weight:700;margin-top:10px}
+details.set summary{cursor:pointer;color:var(--acc);font-size:14px;font-weight:800;margin-top:12px;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--acc);border-radius:999px;padding:6px 14px;background:color-mix(in srgb,var(--acc) 10%,transparent);list-style:none}details.set summary::-webkit-details-marker{display:none}details.set summary::before{content:'✎'}
+.tgb{margin-inline-start:auto;border:1px solid var(--acc);color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800;min-height:32px;white-space:nowrap}
+.dnav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;margin-bottom:12px}.dnav #dPrev,.dnav #dNext{padding:0;width:44px;font-size:18px}.dnav b{text-align:center}.dnav .now{grid-column:1/-1;justify-self:center}.dnav button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;font-weight:800;font-size:14px}.dnav b{font-size:15px}.dnav .now{border-color:var(--acc);color:var(--acc)}.dnav.past{background:color-mix(in srgb,var(--acc) 12%,transparent);border:1px solid var(--acc);border-radius:18px;padding:8px 10px}
 .gtype{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .gtype button{border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:6px 14px;min-height:38px;font-weight:700;font-size:14px}
 .gtype button.on{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:var(--glow)}
 .gin{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) auto;gap:6px}
-.gin input{padding:8px;font-size:15px}
+.gin input{padding:8px;font-size:15px;width:100%}.gl{display:grid;gap:4px;font-size:12px;color:var(--mut);font-weight:700}.gin .btn{align-self:end}
 .ex{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);font-weight:700}
 .ex small{color:var(--mut);font-weight:600;font-size:12px;display:block}
 .gw{display:flex;gap:6px;margin-top:10px}.gw div{flex:1;text-align:center;font-size:12px;color:var(--mut)}
 .gw i{display:block;height:26px;border-radius:8px;background:var(--line);margin-bottom:3px}.gw i.on{background:linear-gradient(180deg,#FF8A66,#F44838);box-shadow:0 0 10px rgba(244,72,56,.5)}
-@media(max-width:620px){.fin{grid-template-columns:repeat(4,minmax(0,1fr))}.fin input:first-child{grid-column:span 4}.gin{grid-template-columns:repeat(3,minmax(0,1fr))}.gin input:first-child{grid-column:span 3}.gin button{grid-column:span 3}}
+@media(max-width:620px){.fin{grid-template-columns:repeat(4,minmax(0,1fr))}.fin input:first-child{grid-column:span 4}.gin{grid-template-columns:repeat(3,minmax(0,1fr))}.gin .gl:first-child{grid-column:span 3}.gin button{grid-column:span 3}}
 </style>
 <div class="c s2">
   <div class="h"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3v8a3 3 0 0 0 3 3v7M10 3v6M4 3v6a3 3 0 0 0 3 3M17 21V3c-2 2-3 5-3 8h3"/></svg></i><b>أكلك</b><small id="kNote"></small></div>
@@ -254,9 +261,9 @@ details.set summary{cursor:pointer;color:var(--mut);font-size:13px;font-weight:7
   </details>
 </div>
 <div class="c s2">
-  <div class="h"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg></i><b>الجيم</b><small id="gN"></small></div>
+  <div class="h"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg></i><b>الجيم</b><small id="gN"></small><button class="tgb" data-tg="gym">الهدف <span class="n" id="tgG">4</span> بالأسبوع ✎</button></div>
   <div class="gtype" id="gType"></div>
-  <form class="gin" id="gymForm"><input type="text" id="eT" placeholder="التمرين، مثل بنش برس" list="exl"><input type="number" step="any" id="eS" placeholder="مجموعات" inputmode="numeric"><input type="number" step="any" id="eR" placeholder="تكرار" inputmode="numeric"><input type="number" step="any" id="eW" placeholder="وزن كغ" inputmode="decimal"><button class="btn" type="submit">+</button></form>
+  <div class="mut" style="font-size:13px;margin:4px 0 6px">سجّل تمرين: اسمه، وكم مجموعة، وكم تكرار، وكم الوزن</div><form class="gin" id="gymForm"><label class="gl">التمرين<input type="text" id="eT" placeholder="مثل بنش برس" list="exl"></label><label class="gl">مجموعات<input type="number" step="any" id="eS" placeholder="3" inputmode="numeric"></label><label class="gl">تكرار<input type="number" step="any" id="eR" placeholder="10" inputmode="numeric"></label><label class="gl">وزن (كغ)<input type="number" step="any" id="eW" placeholder="40" inputmode="decimal"></label><button class="btn" type="submit">سجّل التمرين</button></form>
   <datalist id="exl"></datalist>
   <div id="exList" style="margin-top:6px"></div>
   <div class="gw" id="gWeek"></div>
@@ -389,9 +396,14 @@ input[type=range]{width:100%;accent-color:var(--acc);height:28px}
 <div class="dlg" id="rst"><div class="c">
   <div class="h"><b>تبدأ من جديد؟</b></div>
   <p class="mut">بيمسح كل البيانات اللي في هالجهاز، ويبدأ ترتيب 2027 فاضي.</p>
-  <div class="row"><button class="btn" id="rY" style="flex:1">امسح وابدأ</button><button class="ghost" id="rN" style="font-size:15px;padding:0 16px">لا</button></div>
+  <div class="row"><button class="btn" id="rY" style="flex:1">امسح وابدأ</button><button class="ghost" id="rNo" style="font-size:15px;padding:0 16px">لا</button></div>
 </div></div>
 
+<div class="dlg" id="tgd"><div class="c">
+  <div class="h"><b id="tgT">الهدف</b></div>
+  <input type="number" step="any" id="tgI" inputmode="decimal" style="font-size:22px;text-align:center">
+  <div class="row" style="margin-top:12px"><button class="btn" id="tgOk" style="flex:1">حفظ</button><button class="ghost" id="tgX" style="font-size:15px;padding:0 16px">إلغاء</button></div>
+</div></div>
 <div class="dlg" id="scd"><div class="c">
   <div class="h"><b>ربط التنبيهات بالآيفون</b></div>
   <p class="mut" style="margin:0 0 10px">مرة وحدة بس، وبعدها كل منبه أو تذكير أو موعد ينزل في جوالك بضغطة.</p>
@@ -417,7 +429,7 @@ const parse=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)}
 const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('en-US');
-const NOW=new Date(),TK=key(NOW);
+const RNOW=new Date(),RTK=key(RNOW);let NOW=new Date(RNOW),TK=RTK;
 const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>';
 const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
@@ -442,12 +454,12 @@ function sample(){
 }
 const start=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());return addD(x,-((x.getDay()+1)%7))};
 let S=load()||sample();
-S.mac=S.mac||{k:2200,p:150,c:220,f:70};
+S.mac=S.mac||{k:2200,p:150,c:220,f:70};S.tg=Object.assign({read:20,sleep:7,move:30,water:8,gym:4},S.tg||{});S.cats=S.cats||[];
 const D=k=>{k=k||TK;if(!S.days[k])S.days[k]={top:[],water:0,sleep:0,move:0,read:0,mood:-1,energy:-1,hab:{},sal:[0,0,0,0,0],line:'',spend:[]};const x=S.days[k];x.food=x.food||[];x.gym=x.gym||{type:'',ex:[]};x.adh=x.adh||{};x.tsb=x.tsb||0;return x};
 
 function score(d){if(!d)return 0;const parts=[];
   if(d.top.length)parts.push(d.top.filter(x=>x.d).length/d.top.length);
-  parts.push(Math.min(d.water/8,1),Math.min(d.move/30,1),Math.min(d.read/20,1),d.sal.filter(Boolean).length/5);if(d.adh)parts.push(['am','pm','after'].filter(k=>d.adh[k]).length/3);
+  const T=S.tg||{read:20,move:30,water:8};parts.push(Math.min(d.water/T.water,1),Math.min(d.move/T.move,1),Math.min(d.read/T.read,1),d.sal.filter(Boolean).length/5);if(d.adh)parts.push(['am','pm','after'].filter(k=>d.adh[k]).length/3);
   if(S.habits.length)parts.push(S.habits.filter(h=>d.hab[h.id]).length/S.habits.length);
   return Math.round(parts.reduce((a,b)=>a+b,0)/parts.length*100)}
 
@@ -466,10 +478,10 @@ $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.data
 /* brain dump */
 const AR='٠١٢٣٤٥٦٧٨٩';const norm=s=>s.replace(/[٠-٩]/g,c=>AR.indexOf(c));
 const CATS={'قهوة':/قهو|كافي|كوفي|لاتيه|شاي|ستاربكس/,'أكل':/أكل|اكل|غدا|عشا|فطور|مطعم|بقال|مقاضي|سوبرماركت|برجر|بيتزا|شاورما|هنقرستيشن|توصيل/,'مشاوير':/بنزين|أوبر|اوبر|كريم|تاكسي|مشوار|موقف|غسيل/,'فواتير':/فاتور|كهرب|موية|ماء|جوال|نت|انترنت|اشتراك|إيجار|ايجار/,'تسوق':/شراء|ملابس|عطر|هدية|أمازون|امازون|نون|تسوق/};
-const catOf=t=>{for(const k in CATS)if(CATS[k].test(t))return k;return null};
+const catOf=t=>{for(const c of (S.cats||[]))if(t.includes(c))return c;for(const k in CATS)if(CATS[k].test(t))return k;return null};
 const DAYRX=[['بعد بكرة',2],['بعد بكره',2],['بكرة',1],['بكره',1],['اليوم',0],['الليلة',0]];
 const WD={'الأحد':0,'الاحد':0,'الاثنين':1,'الإثنين':1,'الثلاثاء':2,'الثلوث':2,'الأربعاء':3,'الاربعاء':3,'الأربعا':3,'الخميس':4,'الجمعة':5,'الجمعه':5,'السبت':6};
-function parseLine(raw){let s=norm(raw.trim());if(!s)return null;
+function parseLine(raw){const NOW=RNOW;let s=norm(raw.trim());if(!s)return null;s=s.replace(/^(عندي|عندنا|لازم|ودي|أبغى|ابغى|ابغا|أبي|ابي)\s+/,'');
   let al=null;const ALM=/(صحّيني|صحيني|صحني|منبّه|منبه)/,REM=/(نبّهني|نبهني|ذكّرني|ذكرني|فكّرني|فكرني)/;
   if(ALM.test(s)){al='alarm';s=s.replace(ALM,'').trim()}else if(REM.test(s)){al='rem';s=s.replace(REM,'').trim()}
   const gm=s.match(/^(هدف|هدفي)\s*[:：-]?\s*(.+)$/);if(gm)return{k:'goal',t:gm[2].trim()};
@@ -481,7 +493,7 @@ function parseLine(raw){let s=norm(raw.trim());if(!s)return null;
   for(const [w,o] of DAYRX)if(s.includes(w)){date=addD(NOW,o);s=s.replace(w,'');break}
   if(!date)for(const w in WD){const rx=new RegExp('(يوم\\s*)?'+w);if(rx.test(s)){let o=(WD[w]-NOW.getDay()+7)%7;date=addD(NOW,o);s=s.replace(rx,'');break}}
   const tm=s.match(/(?:الساعة|الساعه|ساعة)?\s*(\d{1,2})(?::(\d{2}))?\s*(ص|م|الصبح|صباحاً|صباحا|مساءً|مساء|العصر|الظهر|بالليل)(?![\u0621-\u064A])/)||s.match(/(?:الساعة|الساعه)\s*(\d{1,2})(?::(\d{2}))?/);
-  if(tm){const am=/ص|الصبح|صباح/.test(tm[3]||'');time=tm[1]+':'+(tm[2]||'00')+(tm[3]?(am?'ص':'م'):'');s=s.replace(tm[0],'')}
+  if(tm){const am=/^(ص|الصبح|صباحاً|صباحا)$/.test(tm[3]||'');time=tm[1]+':'+(tm[2]||'00')+(tm[3]?(am?'ص':'م'):'');s=s.replace(tm[0],'')}
   if(!tm&&al){const t2=s.match(/(?:^|\s)(\d{1,2})(?::(\d{2}))?(?:\s|$)/);if(t2){const h=+t2[1];time=t2[1]+':'+(t2[2]||'00')+(al==='alarm'&&h>=3&&h<=11?'ص':'');s=s.replace(t2[0],' ')}}
   if(tm&&al==='alarm'&&!tm[3]&&+tm[1]>=3&&+tm[1]<=11)time+='ص';
   s=s.replace(/\s+/g,' ').replace(/^(في|ب)\s/,'').trim();
@@ -512,7 +524,7 @@ document.body.addEventListener('click',e=>{const b=e.target.closest('[data-a]');
   if(a==='m+'){d.move+=5;(d.ml=d.ml||[]).push(5)}if(a==='m-'){d.move=Math.max(0,d.move-((d.ml&&d.ml.pop())||5))}
   if(a==='r+')d.read++;if(a==='r-')d.read=Math.max(0,d.read-1);if(a==='r5')d.read+=5;
   save();render();
-  if(a==='w+'&&d.water===8)toast('8 أكواب! جسمك يشكرك');if(a==='m+'&&d.move===30)toast('وصلت هدف الحركة');if(a==='r5'&&d.read>=20&&d.read<25)toast('خلصت قراءة اليوم')});
+  if(a==='w+'&&d.water===8)toast('8 أكواب! جسمك يشكرك');if(a==='m+'&&d.move===S.tg.move)toast('وصلت هدف الحركة');if(a==='r5'&&d.read>=S.tg.read&&d.read<S.tg.read+5)toast('خلصت قراءة اليوم')});
 
 function toggleList(list,i){list[i].d=!list[i].d;save();render()}
 $('top').onclick=e=>{const d=D();const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;
@@ -590,6 +602,44 @@ function showQ(q){$('alq').innerHTML=q.map(([k,e],i)=>`<button data-i="${i}">${I
   $('alq').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const [k,e]=q[+b.dataset.i];b.remove();fire(k,e)}}
 function dlgEv(){const t=$('dE').value.trim();return t?{id:edit.id||uid(),t,time:norm($('dTime').value.trim()),date:$('dDay').value}:null}
 $('aCal').onclick=()=>fire('cal',dlgEv());$('aRem').onclick=()=>fire('rem',dlgEv());$('aAlm').onclick=()=>fire('alarm',dlgEv());
+
+/* voice */
+const NUMW={'واحد':1,'وحدة':1,'وحده':1,'اثنين':2,'ثنتين':2,'إثنين':2,'ثلاث':3,'ثلاثة':3,'ثلاثه':3,'تلاته':3,'اربع':4,'أربع':4,'أربعة':4,'اربعة':4,'اربعه':4,'خمس':5,'خمسة':5,'خمسه':5,'ست':6,'ستة':6,'سته':6,'سبع':7,'سبعة':7,'سبعه':7,'ثمان':8,'ثمانية':8,'ثمنية':8,'ثمانيه':8,'تسع':9,'تسعة':9,'تسعه':9,'عشر':10,'عشرة':10,'عشره':10,'احدعش':11,'حدعش':11,'اثنعش':12,'اطنعش':12,'ثلاثطعش':13,'ثلاثتعش':13,'ثلثطعش':13,'ثلثتعش':13,'اربعطعش':14,'اربعتعش':14,'أربعطعش':14,'أربعتعش':14,'خمسطعش':15,'خمستعش':15,'ستطعش':16,'ستتعش':16,'سبعطعش':17,'سبعتعش':17,'ثمنطعش':18,'ثمنتعش':18,'ثمانطعش':18,'ثمانتعش':18,'تسعطعش':19,'تسعتعش':19,'عشرين':20,'ثلاثين':30,'اربعين':40,'أربعين':40,'خمسين':50,'مية':100,'ميه':100,'مئة':100};
+function spNorm(t){t=norm(t).replace(/[٫،,]/g,' ');
+  t=t.split(/\s+/).map(w=>NUMW[w]!=null?String(NUMW[w]):(w.startsWith('ب')&&NUMW[w.slice(1)]!=null?'ب'+NUMW[w.slice(1)]:w)).join(' ');
+  t=t.replace(/(\d+)\s+و\s*نص/g,'$1:30').replace(/(\d+)\s+ونص/g,'$1:30').replace(/(\d+)\s+وربع/g,'$1:15');
+  t=t.replace(/(\d)\s*(المغرب|المسا|الليل|في الليل|العشا)/g,'$1 مساء').replace(/(\d)\s*(الفجر|الصباح|صباحًا)/g,'$1 الصبح');
+  t=t.replace(/(^|\s)ب(\d)/g,'$1$2');return t.trim()}
+function spSplit(t){return spNorm(t).split(/\s*(?:[.!؟?\n]+|\s(?:و?بعدين|و?كمان|وبعد كذا|وبعدها|ثاني شي|وأيضا|وايضا)\s)\s*/).map(x=>x.replace(/^و\s*/,'').trim()).filter(x=>x.length>1)}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,lis=false,base='',got=0;
+function micUI(on){lis=on;$('micBtn').classList.toggle('on',on);document.querySelector('.dump').classList.toggle('lis',on);if(on)toast('أسمعك… تكلّم، واضغط المايك لما تخلص')}
+function addLines(arr){if(!arr.length)return;const cur=$('dump').value.trim();base=(cur?cur+'\n':'')+arr.join('\n');$('dump').value=base;S.dump=base;got+=arr.length}
+$('micBtn').onclick=()=>{
+  if(!SR){$('dump').focus();toast('اضغط المايك 🎙️ اللي في الكيبورد وتكلّم، وبعدين رتّبها');return}
+  if(lis){try{rec.stop()}catch(e){}return}
+  rec=new SR();rec.lang='ar-SA';rec.continuous=true;rec.interimResults=true;got=0;base=$('dump').value.trim();
+  rec.onresult=ev=>{let interim='';for(let i=ev.resultIndex;i<ev.results.length;i++){const r=ev.results[i];if(r.isFinal)addLines(spSplit(r[0].transcript));else interim+=r[0].transcript}
+    $('dump').value=base+(interim?(base?'\n':'')+interim:'')};
+  rec.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed')toast('اسمح للمايك من إعدادات المتصفح');else if(ev.error==='no-speech')toast('ما سمعت شي، جرّب مرة ثانية')};
+  rec.onend=()=>{micUI(false);$('dump').value=base;if(got>0)setTimeout(()=>$('sortBtn').click(),500)};
+  try{rec.start();micUI(true)}catch(e){toast('المايك ما اشتغل، جرّب مرة ثانية')}};
+
+/* targets */
+const TGL={read:['هدف القراءة اليومي','صفحة'],sleep:['كم ساعة تبغى تنام؟','ساعة'],move:['هدف الحركة اليومي','دقيقة'],gym:['كم مرة تبغى تتمرن بالأسبوع؟','مرات']};let tgK=null;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tg]');if(!b)return;tgK=b.dataset.tg;$('tgT').textContent=TGL[tgK][0]+' ('+TGL[tgK][1]+')';$('tgI').value=S.tg[tgK];$('tgd').classList.add('on');setTimeout(()=>$('tgI').select(),50)});
+$('tgOk').onclick=()=>{const v=+norm($('tgI').value);if(v>0){S.tg[tgK]=v;save();render();toast('تم تعديل الهدف')}$('tgd').classList.remove('on')};
+$('tgX').onclick=()=>$('tgd').classList.remove('on');
+/* money categories */
+const BASEC=['أكل','قهوة','مشاوير','تسوق','فواتير'];
+function catOpts(){const all=[...BASEC,...S.cats,'ثاني'];const cur=$('spC').value;$('spC').innerHTML=all.map(c=>`<option>${esc(c)}</option>`).join('')+'<option value="__new">+ تصنيف جديد</option>';if(all.includes(cur))$('spC').value=cur}
+$('spC').onchange=()=>{if($('spC').value!=='__new')return;const n=(prompt('اسم التصنيف الجديد (مثل: قسط، نادي، صدقة)')||'').trim();if(n&&!BASEC.includes(n)&&!S.cats.includes(n)&&n!=='ثاني'){S.cats.push(n);save();toast('أضفت تصنيف '+n)}catOpts();$('spC').value=n||'أكل'};
+/* habit rename */
+$('habits').addEventListener('click',e=>{const sp=e.target.closest('.habit > span');if(!sp)return;const row=sp.parentElement.querySelector('[data-h]');const h=S.habits.find(x=>x.id===row.dataset.h);if(!h)return;const n=(prompt('عدّل العادة',h.t)||'').trim();if(n){h.t=n;save();render()}});
+/* day navigation */
+function goDay(o){let x=o===0?new Date(RNOW):addD(NOW,o);if(x>RNOW)x=new Date(RNOW);NOW=x;TK=key(NOW);render();scrollTo({top:0,behavior:'smooth'})}
+$('dPrev').onclick=()=>goDay(-1);$('dNext').onclick=()=>goDay(1);$('dNow').onclick=()=>goDay(0);
+function navUI(){const past=TK!==RTK;$('dnav').classList.toggle('past',past);$('dNext').style.visibility=past?'visible':'hidden';$('dNow').style.display=past?'':'none';
+  $('dLbl').textContent=past?'تشوف يوم '+NOW.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long'}):'اليوم · ارجع لأي يوم بالأسهم'}
 let bkMode='out';
 $('bk1').onclick=()=>{bkMode='out';$('bkT').textContent='نسخة احتياطية';$('bkP').textContent='هذا النص فيه كل بياناتك. انسخه واحفظه في الملاحظات أو أرسله لنفسك.';$('bkX').value=JSON.stringify(S);$('bkGo').textContent='نسخ';$('bkd').classList.add('on')};
 $('bk2').onclick=()=>{bkMode='in';$('bkT').textContent='استرجاع بياناتك';$('bkP').textContent='الصق نص النسخة الاحتياطية هنا. بيحل محل البيانات الحالية في هالجهاز.';$('bkX').value='';$('bkGo').textContent='استرجاع';$('bkd').classList.add('on');$('bkX').focus()};
@@ -597,10 +647,10 @@ $('bkC').onclick=()=>$('bkd').classList.remove('on');
 $('bkGo').onclick=async()=>{if(bkMode==='out'){try{await navigator.clipboard.writeText($('bkX').value);toast('انتسخت. احفظها في مكان آمن')}catch(e){$('bkX').select();toast('حدد النص وانسخه يدوي')}return}
   try{const o=JSON.parse($('bkX').value);if(!o||!o.days)throw 0;S=o;save();$('bkd').classList.remove('on');applyMode();render();
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}toast('رجعت بياناتك')}catch(e){toast('النص مو صحيح، تأكد إنك نسخته كامل')}};
-$('reset').onclick=()=>$('rst').classList.add('on');$('rN').onclick=()=>$('rst').classList.remove('on');
+$('reset').onclick=()=>$('rst').classList.add('on');$('rNo').onclick=()=>$('rst').classList.remove('on');
 $('rY').onclick=()=>{S={v:1,sample:false,mode:S.mode,days:{},inbox:[],events:[],budget:6000,habits:[],goals:[],wheel:{'الصحة':5,'الفلوس':5,'العائلة':5,'العمل':5,'التطوّر':5,'العلاقات':5,'المتعة':5,'الروح':5},book:'كتابك الحالي'};
   S.mac={k:2200,p:150,c:220,f:70};$('rst').classList.remove('on');save();render();toast('بداية جديدة. يلا نرتّب 2027')};
-addEventListener('keydown',e=>{if(e.key==='Escape'){['dlg','rst','bkd','scd'].forEach(i=>$(i).classList.remove('on'))}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){['dlg','rst','bkd','scd','tgd'].forEach(i=>$(i).classList.remove('on'))}});
 
 const tmin=t=>{const m=(t||'').match(/(\d{1,2})(?::(\d{2}))?\s*(ص|م)?/);if(!m)return 9999;let h=+m[1]%12;if(m[3]==='م')h+=12;if(!m[3]&&h<7)h+=12;return h*60+(+m[2]||0)};
 
@@ -614,9 +664,9 @@ function drawRadar(){const ks=Object.keys(S.wheel),n=ks.length,c=200,R=140;
   ks.forEach((k,i)=>{const [x,y]=pt(i,S.wheel[k]);g+=`<circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="#F44838" stroke-width="3"/>`});
   $('radar').innerHTML=g;const lo=ks.reduce((a,b)=>S.wheel[b]<S.wheel[a]?b:a);$('low').innerHTML=`أضعف جانب الحين: <b style="color:var(--acc)">${esc(lo)}</b>. ابدأ منه.`}
 
-function render(){
+function render(){try{navUI();catOpts()}catch(e){}
   const d=D(),sc=score(d);S.days[TK].score=sc;
-  $('today').textContent=NOW.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('today').textContent=RNOW.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   $('ringN').textContent=sc;$('ringC').style.strokeDashoffset=327*(1-sc/100);
   $('sampleBar').style.display='flex';$('sampleTxt').textContent=S.sample?'البيانات الحالية تجريبية عشان تشوف الفكرة.':'بياناتك محفوظة في هالجهاز بس.';
   if(document.activeElement!==$('dump'))$('dump').value=S.dump||'';
@@ -629,11 +679,11 @@ function render(){
   /* sleep */
   $('sN').textContent=d.sleep;const sd=[...Array(7)].map((_,i)=>addD(NOW,i-6));const sv=sd.map(x=>(S.days[key(x)]||{}).sleep||0);
   const av=sv.filter(Boolean);$('sAvg').textContent=av.length?'معدل الأسبوع '+(av.reduce((a,b)=>a+b,0)/av.length).toFixed(1):'';
-  $('sBars').innerHTML=sd.map((x,i)=>`<div class="${i===6?'on':''}"><span style="height:${Math.min(100,sv[i]/10*100)}%"></span><small>${'حنثرخجس'[x.getDay()]}</small></div>`).join('');
+  $('tgS').textContent=S.tg.sleep;$('sBars').innerHTML=sd.map((x,i)=>`<div class="${i===6?'on':''}"><span style="height:${Math.min(100,sv[i]/Math.max(S.tg.sleep*1.4,1)*100)}%;${sv[i]&&sv[i]<S.tg.sleep?'opacity:.55':''}"></span><small>${'حنثرخجس'[x.getDay()]}</small></div>`).join('');
   /* move */
-  $('mN').textContent=d.move;$('mC').style.strokeDashoffset=264*(1-Math.min(1,d.move/30));
+  $('mN').textContent=d.move;$('mC').style.strokeDashoffset=264*(1-Math.min(1,d.move/S.tg.move));$('tgM').textContent=S.tg.move;
   /* read */
-  $('rN').textContent=d.read;$('bk').textContent=S.book||'';$('rDots').innerHTML=[...Array(10)].map((_,i)=>`<i class="${i<d.read/2?'on':''}"></i>`).join('');
+  $('rN').textContent=d.read;$('bk').textContent=S.book||'';$('rG').textContent=S.tg.read;$('tgR').textContent=S.tg.read;$('rDots').innerHTML=[...Array(10)].map((_,i)=>`<i class="${i<d.read/(S.tg.read/10)?'on':''}"></i>`).join('');
   /* habits */
   const last7=[...Array(7)].map((_,i)=>key(addD(NOW,i-6)));
   $('hN').textContent=S.habits.filter(h=>d.hab[h.id]).length+'/'+S.habits.length+' اليوم';
@@ -663,7 +713,7 @@ function render(){
   $('exList').innerHTML=g.ex.length?g.ex.map((e,i)=>{const l=lastW(e.t);const up=l&&e.w>l.w;return`<div class="ex"><span>${esc(e.t)}<small class="n">${e.s}×${e.r}${e.w?' · '+e.w+'kg':''}${l?` · آخر مرة ${l.w}kg`:''}</small></span><span class="row" style="gap:6px">${up?'<span style="color:var(--acc);font-weight:800;font-size:13px">رفعت الوزن</span>':''}<button class="x" data-i="${i}" aria-label="حذف">×</button></span></div>`}).join(''):'<div class="mut">اختر عضلة اليوم وسجّل أول تمرين.</div>';
   const names=new Set();for(const k in S.days)(S.days[k].gym||{ex:[]}).ex.forEach(e=>names.add(e.t));$('exl').innerHTML=[...names].map(n=>`<option value="${esc(n)}">`).join('');
   const ws7=start(NOW);let gc=0;$('gWeek').innerHTML=[...Array(7)].map((_,i)=>{const x=addD(ws7,i),gy=(S.days[key(x)]||{}).gym;const on=gy&&gy.type&&gy.type!=='راحة';if(on)gc++;return`<div><i class="${on?'on':''}"></i>${'حنثرخجس'[x.getDay()]}</div>`}).join('');
-  $('gN').textContent=`هالأسبوع ${gc} تمارين`;
+  $('gN').textContent=`هالأسبوع ${gc} من ${S.tg.gym}`;$('tgG').textContent=S.tg.gym;
   /* money */
   const tot=d.spend.reduce((a,b)=>a+b.a,0);const mk=TK.slice(0,7);let mon=0;for(const k in S.days)if(k.startsWith(mk))mon+=S.days[k].spend.reduce((a,b)=>a+b.a,0);
   let monPrev=0;for(const k in S.days)if(k.startsWith(mk)&&k!==TK)monPrev+=S.days[k].spend.reduce((a,b)=>a+b.a,0);
